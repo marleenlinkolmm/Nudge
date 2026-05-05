@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="UTF-8">
+<title>Nudge</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #0f172a;
+  color: white;
+  margin: 0;
+  padding: 20px;
+}
+
+.container {
+  max-width: 520px;
+  margin: auto;
+  background: #111827;
+  padding: 20px;
+  border-radius: 14px;
+}
+
+h1 {
+  color: #38bdf8;
+  margin-bottom: 5px;
+}
+
+p {
+  color: #cbd5e1;
+}
+
+input, button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 8px;
+  border: none;
+  font-size: 14px;
+}
+
+button {
+  background: #38bdf8;
+  color: black;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0ea5e9;
+}
+
+.card {
+  background: #1f2937;
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.item {
+  padding: 5px 0;
+  border-bottom: 1px solid #374151;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>⚡ Nudge</h1>
+  <p>Lae üles tšekk ja saa automaatne kulude analüüs</p>
+
+  <input type="file" id="file">
+
+  <button onclick="analyzeReceipt()">📸 Analüüsi tšekk</button>
+
+  <div id="result"></div>
+
+</div>
+
+<script>
+
+function analyzeReceipt() {
+  let file = document.getElementById("file").files[0];
+
+  if(!file){
+    alert("Palun vali pilt!");
+    return;
+  }
+
+  document.getElementById("result").innerHTML =
+    `<div class="card">⏳ Analüüsin tšekki...</div>`;
+
+  setTimeout(() => {
+
+    // 👉 SEE ON PRAEGU FAKE AI (hiljem asendame päris OCR + AI-ga)
+    let items = [
+      {name: "McDonald's", price: 8.90, category: "food"},
+      {name: "Coca-Cola", price: 2.50, category: "food"},
+      {name: "Snäkk", price: 3.20, category: "food"}
+    ];
+
+    let total = 0;
+    let html = `<div class="card"><h3>🧾 Tuvastatud ostud</h3>`;
+
+    items.forEach(item => {
+      total += item.price;
+      html += `
+        <div class="item">
+          ${item.name} — ${item.price}€
+        </div>
+      `;
+    });
+
+    html += `
+      <hr>
+      <b>Kokku: ${total.toFixed(2)}€</b>
+    `;
+
+    // lihtne “rämpstoit analüüs”
+    let junkScore = items.filter(i => i.category === "food").length;
+
+    html += `
+      <p style="margin-top:10px; color:#fbbf24;">
+        ⚠️ Rämpstoidu/kiirtoidu hinnang: ${junkScore}/10
+      </p>
+
+      <p style="color:#38bdf8;">
+        💡 Soovitus: kontrolli enne uut ostu — sul on juba sarnaseid kulutusi.
+      </p>
+    </div>`;
+
+    document.getElementById("result").innerHTML = html;
+
+  }, 1200);
+}
+
+</script>
+
+</body>
+</html>
